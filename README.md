@@ -32,11 +32,11 @@
 
 ## 3. Credits & Special Thanks
 * **Special Thanks to [hadad](https://codeberg.org/hadad/android_kernel_xiaomi_onclite):** Huge thanks for maintaining and providing the Xiaomi Redmi 7 (`onclite`) LineageOS 24.0 device/kernel sources and builds. Without his outstanding work and open-source kernel tree, this project would not have been possible.
-* **BakaSU Team ([Baka-SU/BakaSU](https://https://github.comBaka-SU/BakaSU)):** Special thanks for developing and maintaining the BakaSU root solution, its native SUSFS inline hook integration, and the BakaSU Manager.
-* **simonpunk & wxx9248 ([wxx9248/susfs4ksu](https://https://github.comwxx9248/susfs4ksu)):** Special thanks for creating SUSFS, providing the SUSFS patches and hooks, and backporting v2.3.0 to Linux kernel 4.9.
-* **tiann & KernelSU Contributors ([tiann/KernelSU](https://https://github.comtiann/KernelSU)):** For the foundational KernelSU architecture.
-* **kdrag0n ([kdrag0n/proton-clang](https://https://github.comkdrag0n/proton-clang)):** For the Proton Clang toolchain.
-* **osm0sis ([osm0sis/AnyKernel3](https://https://github.comosm0sis/AnyKernel3)):** For the AnyKernel3 flashable zip template.
+* **BakaSU Team ([Baka-SU/BakaSU](https://github.comBaka-SU/BakaSU)):** Special thanks for developing and maintaining the BakaSU root solution, its native SUSFS inline hook integration, and the BakaSU Manager.
+* **simonpunk & wxx9248 ([wxx9248/susfs4ksu](https://github.comwxx9248/susfs4ksu)):** Special thanks for creating SUSFS, providing the SUSFS patches and hooks, and backporting v2.3.0 to Linux kernel 4.9.
+* **tiann & KernelSU Contributors ([tiann/KernelSU](https://github.comtiann/KernelSU)):** For the foundational KernelSU architecture.
+* **kdrag0n ([kdrag0n/proton-clang](https://github.comkdrag0n/proton-clang)):** For the Proton Clang toolchain.
+* **osm0sis ([osm0sis/AnyKernel3](https://github.comosm0sis/AnyKernel3)):** For the AnyKernel3 flashable zip template.
 
 ---
 
@@ -91,12 +91,12 @@ CONFIG_OVERLAY_FS=y
 3. Reboot to system. *(Note: Re-flash this ZIP after every ROM OTA/sideload update before booting back into Android).*
 
 ### BakaSU Manager & SUSFS Configuration
-1. Install **BakaSU Manager** (release APK from `Baka-SU/BakaSU` GitHub Actions).
+1. Install **BakaSU Manager** (`Manager-release` build via [nightly.link](https://nightly.link) or directly from [Baka-SU/BakaSU Actions](https://github.com)).
 2. Open **SuSFS Configuration**:
    * Keep the built-in **SUSFS manager** enabled (do not install third-party `susfs4ksu-module`).
    * Under the **Standard** tab, enable: *Hide SUS mounts for non-su processes*, *Hide KSU & SUSFS symbols*, *Spoof AVC log*, and *Spoof /proc/cmdline*.
 3. In **App Profile**, keep *Umount modules by default* enabled.
-4. Under **Modules**, install a **Metamodule** first (`meta-overlayfs.zip`), followed by Zygisk and Play Integrity modules (**Zygisk Next** / **ReZygisk**, **TrickyStore**, **PlayIntegrityFork**).
+4. Under **Modules**, install a **Metamodule** first ([meta-overlayfs.zip](https://github.com) or [meta-magicmount](https://github.com)), followed by Zygisk and Play Integrity modules ([Zygisk Next](https://github.com) / [ReZygisk](https://github.com), [TrickyStore](https://github.com), [PlayIntegrityFork](https://github.com)).
 
 ---
 
