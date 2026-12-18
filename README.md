@@ -31,12 +31,12 @@
 ---
 
 ## 3. Credits & Special Thanks
-* **Special Thanks to [hadad](https://codeberg.org):** Huge thanks for maintaining and providing the Xiaomi Redmi 7 (`onclite`) LineageOS 24.0 device/kernel sources and builds. Without his outstanding work and open-source kernel tree, this project would not have been possible.
-* **BakaSU Team ([Baka-SU/BakaSU](https://github.com)):** Special thanks for developing and maintaining the BakaSU root solution, its native SUSFS inline hook integration, and the BakaSU Manager.
-* **simonpunk & wxx9248 ([wxx9248/susfs4ksu](https://github.com)):** Special thanks for creating SUSFS, providing the SUSFS patches and hooks, and backporting v2.3.0 to Linux kernel 4.9.
-* **tiann & KernelSU Contributors ([tiann/KernelSU](https://github.com)):** For the foundational KernelSU architecture.
-* **kdrag0n ([kdrag0n/proton-clang](https://github.com)):** For the Proton Clang toolchain.
-* **osm0sis ([osm0sis/AnyKernel3](https://github.com)):** For the AnyKernel3 flashable zip template.
+* **Special Thanks to [hadad](https://codeberg.org/hadad/android_kernel_xiaomi_onclite):** Huge thanks for maintaining and providing the Xiaomi Redmi 7 (`onclite`) LineageOS 24.0 device/kernel sources and builds. Without his outstanding work and open-source kernel tree, this project would not have been possible.
+* **BakaSU Team ([Baka-SU/BakaSU](https://https://github.comBaka-SU/BakaSU)):** Special thanks for developing and maintaining the BakaSU root solution, its native SUSFS inline hook integration, and the BakaSU Manager.
+* **simonpunk & wxx9248 ([wxx9248/susfs4ksu](https://https://github.comwxx9248/susfs4ksu)):** Special thanks for creating SUSFS, providing the SUSFS patches and hooks, and backporting v2.3.0 to Linux kernel 4.9.
+* **tiann & KernelSU Contributors ([tiann/KernelSU](https://https://github.comtiann/KernelSU)):** For the foundational KernelSU architecture.
+* **kdrag0n ([kdrag0n/proton-clang](https://https://github.comkdrag0n/proton-clang)):** For the Proton Clang toolchain.
+* **osm0sis ([osm0sis/AnyKernel3](https://https://github.comosm0sis/AnyKernel3)):** For the AnyKernel3 flashable zip template.
 
 ---
 
