@@ -11,12 +11,13 @@
 
 ---
 
-## 2. Source Repositories & Toolchain
-1. **Kernel Source:** `hadad/android_kernel_xiaomi_onclite` (`lineage-24.0` branch)
-2. **Root Solution:** `Baka-SU/BakaSU` (`main` branch)
-3. **SUSFS 4.9 Backport:** `wxx9248/susfs4ksu` (`kernel-4.9-v2` branch)
-4. **Compiler Toolchain:** `kdrag0n/proton-clang` (Proton Clang `13.0.0` + LLVM `lld`, `llvm-ar`, `llvm-objcopy`)
-5. **Packaging Tool:** `osm0sis/AnyKernel3` (preserves original `boot.img` headers during recovery installation)
+## 2. Credits & Special Thanks
+* **Special Thanks to [hadad](https://codeberg.org):** Huge thanks for maintaining and providing the Xiaomi Redmi 7 (`onclite`) LineageOS 24.0 device/kernel sources and builds. Without his outstanding work and open-source kernel tree (`android_kernel_xiaomi_onclite`), this project would not have been possible.
+* **BakaSU Team ([Baka-SU/BakaSU](https://github.com)):** Special thanks for developing and maintaining the BakaSU root solution, its native SUSFS inline hook integration, and the BakaSU Manager.
+* **simonpunk & wxx9248 ([wxx9248/susfs4ksu](https://github.com)):** Special thanks for creating SUSFS, providing the SUSFS patches and hooks, and backporting v2.3.0 to Linux kernel 4.9.
+* **tiann & KernelSU Contributors ([tiann/KernelSU](https://github.com)):** For the foundational KernelSU architecture.
+* **kdrag0n ([kdrag0n/proton-clang](https://github.com)):** For the Proton Clang toolchain.
+* **osm0sis ([osm0sis/AnyKernel3](https://github.com)):** For the AnyKernel3 flashable zip template.
 
 ---
 
