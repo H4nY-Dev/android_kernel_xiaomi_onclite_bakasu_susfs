@@ -1,9 +1,10 @@
-# Custom Kernel with BakaSU & SUSFS v2.3.0 for Xiaomi Redmi 7 (`onclite`)
+# H4nY Kernel v0.1-alpha | Xiaomi Redmi 7 (onclite)
 
-![Kernel](https://shields.io)
-![Android](https://shields.io)
-![BakaSU](https://shields.io)
-![SUSFS](https://shields.io)
+![Kernel](https://img.shields.io/badge/Linux-4.9.337-blue)
+![Android](https://img.shields.io/badge/Android-17-green)
+![BakaSU](https://img.shields.io/badge/BakaSU-v4.2.0--rc3-orange)
+![SUSFS](https://img.shields.io/badge/SUSFS-v2.3.0-blue)
+![Status](https://img.shields.io/badge/Status-Alpha-yellow)
 
 ## ⚠️ Disclaimer
 * Flashing a custom kernel carries inherent risks. **I am not responsible for bricked devices, dead SD cards, bootloops, or data loss.**
@@ -14,7 +15,7 @@
 ## 1. Project Overview
 * **Target Device:** Xiaomi Redmi 7 (`onclite` / Qualcomm Snapdragon 632 – `sdm632`)
 * **Target OS:** LineageOS 24.0 (Android 17, unofficial build by *hadad*)
-* **Base Kernel:** Linux `4.9.337-perf` (non-GKI `arm64` architecture)
+* **Base Kernel:** Linux `4.9.337-H4nY-v0.1-alpha-gebd053b6f57e` (non-GKI `arm64` architecture)
 * **Integrated Features:**
   * **BakaSU (`v4.2.0-rc3`, build `35309`)** – kernel-level root access manager
   * **SUSFS (`v2.3.0`)** – advanced kernel framework for hiding root, mounts, kallsyms, and SELinux AVC logs (*SUSFS Inline Hook* mode)
@@ -23,10 +24,32 @@
 ---
 
 ## 2. Tested & Working Status
-* ✅ **Boot & FBE Encryption:** Boots cleanly with `/data` encryption intact (via AnyKernel3 header preservation)
-* ✅ **Hardware & Connectivity:** Built-in `prima` Wi-Fi driver, Bluetooth, Audio, Sensors, Camera
-* ✅ **Security:** SELinux remains in `Enforcing` mode
-* ✅ **Root & Hiding:** BakaSU Manager (`Working / Built-in`) + all 9 SUSFS v2.3.0 features active
+
+Tested on Xiaomi Redmi 7 running LineageOS 24.0.
+
+| Component | Status |
+|---|---|
+| Kernel compilation | PASS |
+| Recovery installation | PASS |
+| Android startup | PASS |
+| SELinux Enforcing | PASS |
+| BakaSU Manager recognition | PASS |
+| Wi-Fi and internet | PASS |
+| Mobile network and data | PASS |
+| Bluetooth | PASS |
+| Camera | PASS |
+| Audio and speaker | PASS |
+| Internal storage access | PASS |
+| System responsiveness | PASS |
+
+### Ongoing Testing
+
+- Long-term stability
+- Battery consumption
+- Deep sleep
+- Sensors
+- Individual SUSFS features
+- FBE verification
 
 ---
 
@@ -47,8 +70,8 @@
 * `0002-bakasu-selinux-hide-cast.patch` – type-cast fix for BakaSU (`selinux_hide_auto.c`)
 * `onclite_bakasu_susfs.config` – final kernel `.config` derived from the stock ROM kernel configuration
 * `orig_dtb_blob.bin` – original DTB blob extracted from the stock `boot.img` for `onclite`
-* `build.sh` – automated build script for easy recompilation when upstream kernel or BakaSU updates are released
-* **Releases:** Pre-built flashable ZIP `LOS24-onclite-BakaSU-SUSFS-v2.3.0-Proton.zip`
+* `build.sh` – local build script with pinned source revision checks and non-destructive output handling
+* **Releases:** Pre-built flashable ZIP `H4nY-Kernel-v0.1-alpha-ONCLITE.zip`
 
 ---
 
@@ -86,9 +109,9 @@ CONFIG_OVERLAY_FS=y
 1. Download the latest flashable ZIP from the **Releases** section.
 2. Boot into Lineage Recovery (or TWRP/OrangeFox) and flash via `adb sideload`:
    ```zsh
-   adb sideload LOS24-onclite-BakaSU-SUSFS-v2.3.0-Proton.zip
+   adb sideload H4nY-Kernel-v0.1-alpha-ONCLITE.zip
    ```
-3. Reboot to system. *(Note: Re-flash this ZIP after every ROM OTA/sideload update before booting back into Android).*
+3. Reboot to system. *(Note: Verify compatibility with the updated ROM before reinstalling this kernel).*
 
 ### BakaSU Manager & SUSFS Configuration
 1. Install **BakaSU Manager** (`Manager-release` build via [nightly.link](https://nightly.link) or directly from [Baka-SU/BakaSU Actions](https://github.com/Baka-SU/BakaSU/actions)).
@@ -100,9 +123,88 @@ CONFIG_OVERLAY_FS=y
 
 ---
 
-## 8. Building from Source (`build.sh`)
-To automatically fetch updates, apply patches, compile the kernel, and generate a new AnyKernel3 ZIP on a Linux host:
-```zsh
-chmod +x build.sh
-./build.sh
+## 8. Building from Source
+
+The build script requires a prepared local workspace:
+
+```text
+workspace/
+  github_release/
+  kernel/
+  bakasu/
+  proton-clang/
+  anykernel/
 ```
+
+### Environment Check
+
+```bash
+bash build.sh --check
+```
+
+### Build
+
+```bash
+bash build.sh
+```
+
+The script verifies source revisions and required tools.
+It does not automatically download, update, reset,
+or patch source repositories.
+
+Preflight checks passed successfully.
+A complete build using the updated script is pending.
+
+The exact local source commits are not yet publicly
+available. Full build reproducibility is not established.
+
+### Tested Source Revisions
+
+| Component | Commit |
+|---|---|
+| Kernel upstream | `6b32016a25077005a7f5a5b963ef4361ea0af29f` |
+| H4nY Kernel | `ebd053b6f57ea7adf20d8350fade3df1a2a44aad` |
+| BakaSU upstream | `963810b7a14406599ced98b8d64107921b01a951` |
+| Local BakaSU | `ee8619b65397739d7b60036d3143731d5a32816c` |
+| Proton Clang | `9fb011b183fe7e69b04b873ef6533b4b077e3c5e` |
+
+The exact upstream AnyKernel3 revision is unknown.
+
+---
+
+## 9. Changelog
+
+### v0.1-alpha - December 18, 2026
+
+- Introduced H4nY Kernel version naming.
+- Removed the Git dirty suffix.
+- Compiled using Proton Clang 13.0.0 and LLD 13.0.0.
+- Preserved the original device DTB.
+- Successfully installed and booted.
+- Passed initial hardware and connectivity tests.
+- Updated build script and documentation.
+- No intentional functional kernel changes.
+
+---
+
+## 10. Release Checksum
+
+**File:** `H4nY-Kernel-v0.1-alpha-ONCLITE.zip`
+
+**SHA256:**
+
+```text
+419f100cdcff047e3a825418cc616c34f8a1f5b737c42f855291593dbf8df36e
+```
+
+---
+
+## 11. Project Status
+
+**ALPHA - WORKING / TESTING**
+
+Independent and unofficial development project.
+
+Long-term stability testing is ongoing.
+
+Let's keep the Xiaomi Redmi 7 alive!
