@@ -1,0 +1,87 @@
+# Custom Kernel with BakaSU & SUSFS v2.3.0 for Xiaomi Redmi 7 (`onclite`)
+
+## 1. Project Overview
+* **Target Device:** Xiaomi Redmi 7 (`onclite` / Qualcomm Snapdragon 632 – `sdm632`)
+* **Target OS:** LineageOS 24.0 (Android 17, unofficial build by *hadad*)
+* **Base Kernel:** Linux `4.9.337-perf` (non-GKI `arm64` architecture)
+* **Integrated Features:**
+  * **BakaSU (`v4.2.0-rc3`, build `35309`)** – kernel-level root access manager
+  * **SUSFS (`v2.3.0`)** – advanced kernel framework for hiding root, mounts, kallsyms, and SELinux AVC logs (*SUSFS Inline Hook* mode)
+* **Build Environment:** MX Linux (`x86_64`)
+
+---
+
+## 2. Source Repositories & Toolchain
+1. **Kernel Source:** `hadad/android_kernel_xiaomi_onclite` (`lineage-24.0` branch)
+2. **Root Solution:** `Baka-SU/BakaSU` (`main` branch)
+3. **SUSFS 4.9 Backport:** `wxx9248/susfs4ksu` (`kernel-4.9-v2` branch)
+4. **Compiler Toolchain:** `kdrag0n/proton-clang` (Proton Clang `13.0.0` + LLVM `lld`, `llvm-ar`, `llvm-objcopy`)
+5. **Packaging Tool:** `osm0sis/AnyKernel3` (preserves original `boot.img` headers during recovery installation)
+
+---
+
+## 3. Repository Contents
+* `README.md` – project documentation, installation guide, and build instructions
+* `0001-onclite-susfs-v2.3.0-and-bakasu-compat.patch` – complete kernel patch integrating SUSFS v2.3.0 and fixing compatibility with `statx`, SELinux, BPF, and Clang
+* `0002-bakasu-selinux-hide-cast.patch` – type-cast fix for BakaSU (`selinux_hide_auto.c`)
+* `onclite_bakasu_susfs.config` – final kernel `.config` derived from the stock ROM kernel configuration
+* `orig_dtb_blob.bin` – original DTB blob extracted from the stock `boot.img` for `onclite`
+* `build.sh` – automated build script for easy recompilation when upstream kernel or BakaSU updates are released
+* **Releases:** Pre-built flashable ZIP `LOS24-onclite-BakaSU-SUSFS-v2.3.0-Proton.zip`
+
+---
+
+## 4. Technical Modifications & Fixes
+* **Modern `statx` & SELinux Adaptation:** The base kernel includes backports of the `statx` syscall (`vfs_statx_fd`, `vfs_statx`) and updated SELinux structures (`struct selinux_state`). SUSFS hooks in `fs/stat.c` and `security/selinux/avc.c` were adapted accordingly.
+* **Clang & BakaSU Compatibility:** Added missing `__annotate_jump_table` and `barrier_nospec()` macros to `compiler-clang.h`, a `bpf_jit_blinding_enabled()` fallback to `filter.h`, and stub functions (`susfs_parse_sus_path_app_strings()` and `susfs_add_sus_avd_allowed_by_type()`) to `fs/susfs.c`.
+* **Hardware Configuration & FBE Encryption:** Used the extracted stock kernel configuration (including the built-in `prima` Wi-Fi driver) alongside `orig_dtb_blob.bin`. Packaged via **AnyKernel3** (`magiskboot`) to preserve original `os_patch_level` headers required for `/data` FBE decryption.
+
+---
+
+## 5. Added Kernel Configuration (`.config`)
+The following options were enabled on top of the stock configuration:
+
+```kconfig
+CONFIG_KSU=y
+CONFIG_KSU_SUSFS=y
+CONFIG_KSU_SUSFS_SUS_PATH=y
+CONFIG_KSU_SUSFS_SUS_MOUNT=y
+CONFIG_KSU_SUSFS_SUS_KSTAT=y
+CONFIG_KSU_SUSFS_SPOOF_UNAME=y
+CONFIG_KSU_SUSFS_ENABLE_LOG=y
+CONFIG_KSU_SUSFS_HIDE_KSU_SUSFS_SYMBOLS=y
+CONFIG_KSU_SUSFS_SPOOF_CMDLINE_OR_BOOTCONFIG=y
+CONFIG_KSU_SUSFS_OPEN_REDIRECT=y
+CONFIG_KSU_SUSFS_SUS_MAP=y
+# CONFIG_KSU_SUSFS_PRIORITY_UID_FILTER is not set
+CONFIG_OVERLAY_FS=y
+```
+
+---
+
+## 6. Installation & Recommended Setup
+
+### Flashing the Kernel (Recovery)
+1. Download the latest flashable ZIP from the **Releases** section.
+2. Boot into Lineage Recovery (or TWRP/OrangeFox) and flash via `adb sideload`:
+   ```zsh
+   adb sideload LOS24-onclite-BakaSU-SUSFS-v2.3.0-Proton.zip
+   ```
+3. Reboot to system. *(Note: Re-flash this ZIP after every ROM OTA/sideload update before booting back into Android).*
+
+### BakaSU Manager & SUSFS Configuration
+1. Install **BakaSU Manager** (release APK from `Baka-SU/BakaSU` GitHub Actions).
+2. Open **SuSFS Configuration**:
+   * Keep the built-in **SUSFS manager** enabled (do not install third-party `susfs4ksu-module`).
+   * Under the **Standard** tab, enable: *Hide SUS mounts for non-su processes*, *Hide KSU & SUSFS symbols*, *Spoof AVC log*, and *Spoof /proc/cmdline*.
+3. In **App Profile**, keep *Umount modules by default* enabled.
+4. Under **Modules**, install a **Metamodule** first (`meta-overlayfs.zip`), followed by Zygisk and Play Integrity modules (**Zygisk Next** / **ReZygisk**, **TrickyStore**, **PlayIntegrityFork**).
+
+---
+
+## 7. Building from Source (`build.sh`)
+To automatically fetch updates, apply patches, compile the kernel, and generate a new AnyKernel3 ZIP on a Linux host:
+```zsh
+chmod +x build.sh
+./build.sh
+```

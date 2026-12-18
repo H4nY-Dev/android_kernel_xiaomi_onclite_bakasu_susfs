@@ -1,0 +1,30 @@
+diff --git a/kernel/feature/selinux_hide/selinux_hide_auto.c b/kernel/feature/selinux_hide/selinux_hide_auto.c
+index a37b1d0c..3f982597 100644
+--- a/kernel/feature/selinux_hide/selinux_hide_auto.c
++++ b/kernel/feature/selinux_hide/selinux_hide_auto.c
+@@ -842,7 +842,7 @@ static int ksu_selinux_hide_hook(void)
+             continue;
+ #endif // #if LINUX_VERSION_CODE >= KERNEL_VERSION(4, 11, 0)
+         selinux_setprocattr_hook_ptr = (unsigned long)&hp->hook.setprocattr;
+-        ksu_orig_setprocattr = hp->hook.setprocattr;
++        ksu_orig_setprocattr = (setprocattr_fn)hp->hook.setprocattr;
+         setprocattr_fn my_setprocattr = ksu_handle_selinux_setprocattr;
+         ret =
+             ksu_patch_text(&hp->hook.setprocattr, &my_setprocattr, sizeof(my_setprocattr), KSU_PATCH_TEXT_FLUSH_DCACHE);
+diff --git a/kernel/supercall/dispatch.c b/kernel/supercall/dispatch.c
+index df71d095..0eef94b5 100644
+--- a/kernel/supercall/dispatch.c
++++ b/kernel/supercall/dispatch.c
+@@ -1118,10 +1118,12 @@ int ksu_handle_susfs_cmd(unsigned int cmd, void __user **arg)
+         susfs_add_sus_path_loop(arg);
+         return 0;
+     }
++#if 0
+     case CMD_SUSFS_SET_SUS_PATH_UID_FILTER: {
+         susfs_set_sus_path_uid_filter(arg);
+         return 0;
+     }
++#endif
+ #endif //#ifdef CONFIG_KSU_SUSFS_SUS_PATH
+ #ifdef CONFIG_KSU_SUSFS_SUS_MOUNT
+     case CMD_SUSFS_HIDE_SUS_MNTS_FOR_NON_SU_PROCS: {
