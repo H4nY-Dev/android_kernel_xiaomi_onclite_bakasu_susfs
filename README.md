@@ -158,6 +158,18 @@ A complete build using the updated script is pending.
 The exact local source commits are not yet publicly
 available. Full build reproducibility is not established.
 
+### H4nY Development Repositories
+
+| Component | Repository | Visibility |
+|---|---|---|
+| H4nY Kernel | [Source repository](https://github.com/H4nY-Dev/android_kernel_xiaomi_onclite) | Private |
+| BakaSU | [Source repository](https://github.com/H4nY-Dev/BakaSU) | Private |
+
+These repositories are intended to preserve the exact
+development history and source revisions.
+
+Public source availability is pending.
+
 ### Tested Source Revisions
 
 | Component | Commit |
