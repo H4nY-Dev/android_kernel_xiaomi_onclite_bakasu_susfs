@@ -114,6 +114,8 @@ CONFIG_OVERLAY_FS=y
 3. Reboot to system. *(Note: Verify compatibility with the updated ROM before reinstalling this kernel).*
 
 ### BakaSU Manager & SUSFS Configuration
+
+> **Full Technical Guide:** For a complete setup without Zygisk or third-party modules (spoofing `cmdline` and bootloader properties), see [Root & Bootloader Hiding Guide](docs/ROOT_HIDING.md).
 1. Install **BakaSU Manager** (`Manager-release` build via [nightly.link](https://nightly.link) or directly from [Baka-SU/BakaSU Actions](https://github.com/Baka-SU/BakaSU/actions)).
 2. Open **SuSFS Configuration**:
    * Keep the built-in **SUSFS manager** enabled (do not install third-party `susfs4ksu-module`).
