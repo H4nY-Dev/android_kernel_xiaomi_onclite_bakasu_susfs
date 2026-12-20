@@ -121,7 +121,14 @@ CONFIG_OVERLAY_FS=y
    * Keep the built-in **SUSFS manager** enabled (do not install third-party `susfs4ksu-module`).
    * Under the **Standard** tab, enable: *Hide SUS mounts for non-su processes*, *Hide KSU & SUSFS symbols*, *Spoof AVC log*, and *Spoof /proc/cmdline*.
 3. In **App Profile**, keep *Umount modules by default* enabled.
-4. Under **Modules**, install a **Metamodule** first ([meta-overlayfs.zip](https://github.com/tiann/KernelSU/releases) or [meta-magicmount](https://github.com/7a72/meta-magicmount/releases)), followed by Zygisk and Play Integrity modules ([Zygisk Next](https://github.com/Dr-TSNG/ZygiskNext/releases) / [ReZygisk](https://github.com/PerformanC/ReZygisk/releases), [TrickyStore](https://github.com/5ec1cff/TrickyStore/releases), [PlayIntegrityFork](https://github.com/osm0sis/PlayIntegrityFork/releases)).
+4. **External modules are optional.** No additional modules are required for basic BakaSU and SUSFS functionality.
+
+#### Optional Third-Party Modules
+
+- The recommended baseline is the native BakaSU + SUSFS configuration.
+- Install additional modules only when needed for specific functionality.
+- Third-party module compatibility is not guaranteed.
+- Google Play Integrity and hardware-backed attestation are not guaranteed to pass.
 
 ---
 
