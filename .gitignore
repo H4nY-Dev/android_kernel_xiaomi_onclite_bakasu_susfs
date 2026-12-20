@@ -1,1 +1,4 @@
 *.zip
+
+# Local diagnostic reports
+diagnostics/

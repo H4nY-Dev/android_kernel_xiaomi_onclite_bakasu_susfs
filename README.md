@@ -6,6 +6,19 @@
 ![SUSFS](https://img.shields.io/badge/SUSFS-v2.3.0-blue)
 ![Status](https://img.shields.io/badge/Status-Alpha-yellow)
 
+## XDA Community & Support
+
+| Section | Link |
+|---|---|
+| Project overview and installation | [Post #1](https://xdaforums.com/t/4813510/#post-90866511) |
+| Changelog and development updates | [Post #2](https://xdaforums.com/t/4813510/#post-90866513) |
+| Screenshots | [Post #3](https://xdaforums.com/t/4813510/#post-90866517) |
+| FAQ and troubleshooting | [Post #4](https://xdaforums.com/t/4813510/#post-90869067) |
+
+For the original ROM, visit [hadad's LineageOS 24.0 development thread](https://xdaforums.com/t/4794009/).
+
+---
+
 ## ⚠️ Disclaimer
 * Flashing a custom kernel carries inherent risks. **I am not responsible for bricked devices, dead SD cards, bootloops, or data loss.**
 * Always make a full backup of your stock **`boot`** (and `dtbo`) partition in recovery before flashing.
@@ -15,7 +28,7 @@
 ## 1. Project Overview
 * **Target Device:** Xiaomi Redmi 7 (`onclite` / Qualcomm Snapdragon 632 – `sdm632`)
 * **Target OS:** LineageOS 24.0 (Android 17, unofficial build by *hadad*)
-* **Base Kernel:** Linux `4.9.337-H4nY-v0.1-alpha-gebd053b6f57e` (non-GKI `arm64` architecture)
+* **Kernel Release:** Linux `4.9.337-H4nY-v0.1-alpha-gebd053b6f57e` (non-GKI `arm64` architecture)
 * **Integrated Features:**
   * **BakaSU (`v4.2.0-rc3`, build `35309`)** – kernel-level root access manager
   * **SUSFS (`v2.3.0`)** – advanced kernel framework for hiding root, mounts, kallsyms, and SELinux AVC logs (*SUSFS Inline Hook* mode)
@@ -27,13 +40,16 @@
 
 Tested on Xiaomi Redmi 7 running LineageOS 24.0.
 
+Observed Android build display ID: `CP2A.260605.016 release-keys`.
+This is not an exact ROM package identifier.
+
 | Component | Status |
 |---|---|
 | Kernel compilation | PASS |
-| Recovery installation | PASS |
+| Lineage Recovery installation | PASS |
 | Android startup | PASS |
 | SELinux Enforcing | PASS |
-| BakaSU Manager recognition | PASS |
+| Initial BakaSU Manager recognition | PASS |
 | Wi-Fi and internet | PASS |
 | Mobile network and data | PASS |
 | Bluetooth | PASS |
@@ -50,6 +66,19 @@ Tested on Xiaomi Redmi 7 running LineageOS 24.0.
 - Sensors
 - Individual SUSFS features
 - FBE verification
+- Root access verification after ROM reinstallation
+- Reboot and shutdown reliability
+
+---
+
+### Diagnostic Tools
+
+H4nY Kernel Diagnostics v1.1 is available for testers.
+
+- [Diagnostic script](tools/h4ny-kernel-diagnostics.sh)
+- [Documentation and usage](docs/DIAGNOSTICS.md)
+
+The tool collects read-only diagnostic information and generates local, timestamped reports.
 
 ---
 
@@ -64,6 +93,9 @@ Tested on Xiaomi Redmi 7 running LineageOS 24.0.
 ---
 
 ## 4. Repository Contents
+
+* `tools/h4ny-kernel-diagnostics.sh` - read-only diagnostic utility v1.1
+* `docs/DIAGNOSTICS.md` - diagnostic tool documentation
 * `README.md` – project documentation, installation guide, and build instructions
 * `LICENSE` – GNU General Public License v2.0 (inherited from Linux kernel)
 * `0001-onclite-susfs-v2.3.0-and-bakasu-compat.patch` – complete kernel patch integrating SUSFS v2.3.0 and fixing compatibility with `statx`, SELinux, BPF, and Clang
@@ -106,12 +138,23 @@ CONFIG_OVERLAY_FS=y
 ## 7. Installation & Recommended Setup
 
 ### Flashing the Kernel (Recovery)
-1. Download the latest flashable ZIP from the **Releases** section.
-2. Boot into Lineage Recovery (or TWRP/OrangeFox) and flash via `adb sideload`:
+
+**Tested recovery:** Lineage Recovery.
+
+TWRP and OrangeFox compatibility has not yet been verified.
+
+1. Download the flashable ZIP from [GitHub Releases](https://github.com/H4nY-Dev/android_kernel_xiaomi_onclite_bakasu_susfs/releases/tag/v0.1-alpha). Verify its SHA256 checksum before installation.
+2. Boot into Lineage Recovery and flash via `adb sideload`:
    ```zsh
    adb sideload H4nY-Kernel-v0.1-alpha-ONCLITE.zip
    ```
 3. Reboot to system. *(Note: Verify compatibility with the updated ROM before reinstalling this kernel).*
+
+**Post-installation verification:**
+
+- Kernel release: `4.9.337-H4nY-v0.1-alpha-gebd053b6f57e`
+- Android boot completed: `1`
+- SELinux: `Enforcing`
 
 ### BakaSU Manager & SUSFS Configuration
 
@@ -120,10 +163,13 @@ CONFIG_OVERLAY_FS=y
 
    * Architecture: `arm64-v8a`
    * APK: `BakaSU_v4.2.0-rc3_35309-arm64-v8a-release.apk`
+   * SHA256: `bb3cf8cd3b9ffad000143c87f521074d675672ba0c803c444c50262e26c2fd69`
    * [Official BakaSU Manager – Build 35309](https://github.com/Baka-SU/BakaSU/actions/runs/49481745458)
    * Select the `Manager-release` artifact.
 
    **Important:** Newer Manager builds may be incompatible and display a "Kernel update required" warning.
+
+   This warning was observed after ROM reinstallation, even though H4nY Kernel was still running. Check Manager compatibility before assuming a kernel failure.
 2. Open **SuSFS Configuration**:
    * Keep the built-in **SUSFS manager** enabled (do not install third-party `susfs4ksu-module`).
    * Under the **Standard** tab, enable: *Hide SUS mounts for non-su processes*, *Hide KSU & SUSFS symbols*, *Spoof AVC log*, and *Spoof /proc/cmdline*.
@@ -186,7 +232,7 @@ development history and source revisions.
 
 Public source availability is pending.
 
-### Tested Source Revisions
+### Release Source Revisions
 
 | Component | Commit |
 |---|---|
@@ -194,13 +240,31 @@ Public source availability is pending.
 | H4nY Kernel | `ebd053b6f57ea7adf20d8350fade3df1a2a44aad` |
 | BakaSU upstream | `963810b7a14406599ced98b8d64107921b01a951` |
 | Local BakaSU | `ee8619b65397739d7b60036d3143731d5a32816c` |
+| SUSFS upstream | `71345ded5af28f55d76ebcdc7a9df9cea56111e1` |
 | Proton Clang | `9fb011b183fe7e69b04b873ef6533b4b077e3c5e` |
 
 The exact upstream AnyKernel3 revision is unknown.
 
+These revisions identify the sources used for v0.1-alpha. Subsequent documentation-only commits do not change the released kernel binary.
+
 ---
 
 ## 9. Changelog
+
+### December 20, 2026 - Documentation & Testing
+
+- Identified Manager compatibility issues after ROM reinstallation.
+- Verified matching Manager APK version and checksum.
+- Updated installation and troubleshooting documentation.
+- Introduced a read-only kernel diagnostics script.
+- Synchronized GitHub and XDA documentation.
+- No changes to the released kernel binary.
+
+### December 19, 2026 - Public Alpha Release
+
+- Published H4nY Kernel v0.1-alpha.
+- Verified release ZIP integrity and SHA256 checksum.
+- Established dedicated development repositories.
 
 ### v0.1-alpha - December 18, 2026
 
