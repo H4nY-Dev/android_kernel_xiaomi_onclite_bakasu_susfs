@@ -116,7 +116,14 @@ CONFIG_OVERLAY_FS=y
 ### BakaSU Manager & SUSFS Configuration
 
 > **Full Technical Guide:** For a complete setup without Zygisk or third-party modules (spoofing `cmdline` and bootloader properties), see [Root & Bootloader Hiding Guide](docs/ROOT_HIDING.md).
-1. Install **BakaSU Manager** (`Manager-release` build via [nightly.link](https://nightly.link) or directly from [Baka-SU/BakaSU Actions](https://github.com/Baka-SU/BakaSU/actions)).
+1. Install **BakaSU Manager v4.2.0-rc3 (build 35309)**, matching the BakaSU revision integrated into H4nY Kernel v0.1-alpha.
+
+   * Architecture: `arm64-v8a`
+   * APK: `BakaSU_v4.2.0-rc3_35309-arm64-v8a-release.apk`
+   * [Official BakaSU Manager – Build 35309](https://github.com/Baka-SU/BakaSU/actions/runs/49481745458)
+   * Select the `Manager-release` artifact.
+
+   **Important:** Newer Manager builds may be incompatible and display a "Kernel update required" warning.
 2. Open **SuSFS Configuration**:
    * Keep the built-in **SUSFS manager** enabled (do not install third-party `susfs4ksu-module`).
    * Under the **Standard** tab, enable: *Hide SUS mounts for non-su processes*, *Hide KSU & SUSFS symbols*, *Spoof AVC log*, and *Spoof /proc/cmdline*.
