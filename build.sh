@@ -36,20 +36,26 @@ done
 echo "=== Verifying source revisions ==="
 
 check_revision() {
-    local actual
-    actual="$(git -C "$1" rev-parse HEAD)"
+    local repo="$1"
+    local actual expected
+    shift
 
-    if [ "$actual" != "$2" ]; then
-        echo "ERROR: Unexpected revision in $1"
-        echo "Expected: $2"
-        echo "Actual:   $actual"
-        exit 1
-    fi
+    actual="$(git -C "$repo" rev-parse HEAD)"
 
-    echo "OK: $(basename "$1") - $actual"
+    for expected in "$@"; do
+        if [ "$actual" = "$expected" ]; then
+            echo "OK: $(basename "$repo") - $actual"
+            return 0
+        fi
+    done
+
+    echo "ERROR: Unexpected revision in $repo"
+    echo "Allowed revisions: $*"
+    echo "Actual: $actual"
+    exit 1
 }
 
-check_revision "$KERNEL_DIR" "ebd053b6f57ea7adf20d8350fade3df1a2a44aad"
+check_revision "$KERNEL_DIR" "ebd053b6f57ea7adf20d8350fade3df1a2a44aad" "e9588aa2512897addd488606eace02af8e2d153e"
 check_revision "$BAKASU_DIR" "ee8619b65397739d7b60036d3143731d5a32816c"
 check_revision "$CLANG_DIR" "9fb011b183fe7e69b04b873ef6533b4b077e3c5e"
 

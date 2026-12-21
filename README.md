@@ -215,6 +215,16 @@ It does not automatically download, update, reset,
 or patch source repositories.
 
 Preflight checks passed successfully.
+
+The build script accepts two approved kernel revisions:
+
+- `ebd053b6f57e` - original v0.1-alpha release source.
+- `e9588aa25128` - documentation-only update.
+
+All other kernel revisions are rejected.
+The BakaSU and Proton Clang revisions remain pinned.
+
+Environment checks passed on the updated revision.
 A complete build using the updated script is pending.
 
 The exact local source commits are not yet publicly
@@ -250,6 +260,13 @@ These revisions identify the sources used for v0.1-alpha. Subsequent documentati
 ---
 
 ## 9. Changelog
+
+### December 21, 2026 - Build Script Maintenance
+
+- Added support for the latest documentation-only kernel commit.
+- Preserved strict source revision validation.
+- Passed local build environment checks.
+- No changes to the released kernel binary.
 
 ### December 20, 2026 - Documentation & Testing
 
