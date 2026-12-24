@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# H4nY Kernel diagnostics v1.1 — MX Linux / Android / onclite
+# H4nY Kernel diagnostics v1.2 — MX Linux / Android / onclite
 # Read-only device queries. Raw device output is never written to disk.
 # Usage: bash h4ny-kernel-diagnostics.sh [--root] [local-output-directory]
 # Optional multi-device selection: ANDROID_SERIAL in the environment.
@@ -189,11 +189,11 @@ elif mode in ("crash","system","dmesg"):
         "anr_marker": r"\bANR in\b|\bam_anr\b",
         "watchdog_marker": r"watchdog.*(?:bite|timeout|lockup|reboot|kill)",
         "kernel_panic_marker": r"kernel panic|not syncing:",
-        "kernel_oops_marker": r"\bOops:\s|Unable to handle kernel|BUG:\s",
+        "kernel_oops_marker": r"\bOops:\s|Unable to handle kernel|\bBUG:\s",
         "kernel_warning_marker": r"WARNING:\s+(?:CPU:|at\s)",
         "lockup_marker": r"(?:soft|hard) lockup|blocked for more than",
         "oom_marker": r"out of memory|oom-kill|oom_reaper",
-        "io_error_marker": r"\bI/O error\b|EXT4-fs error|F2FS-fs.*error|mmc\d.*(?:timeout|error)"
+        "io_error_marker": r"\bI/O error\b|EXT4-fs error|F2FS-fs.*error|\bmmc\d+\b(?!:\s*(?:Out-of-interrupt timeout is \d+\[ms\]|unspecified timeout for CMD6 - use generic)\s*$).*(?:timeout|error)"
     }
     for k, pattern in patterns.items():
         add(k, sum(bool(re.search(pattern, l, re.I)) for l in lines))
@@ -221,7 +221,7 @@ collect() {
         if [[ $required == yes ]]; then ((core_fail+=1)); else ((optional_fail+=1)); fi
     fi
 }
-say "H4nY Kernel diagnostics v1.1"
+say "H4nY Kernel diagnostics v1.2"
 say "Collected: $(date -Iseconds)"
 say "Device family: $DEVICE"
 if (( ROOT_MODE )); then

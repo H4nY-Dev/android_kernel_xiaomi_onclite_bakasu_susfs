@@ -73,7 +73,7 @@ This is not an exact ROM package identifier.
 
 ### Diagnostic Tools
 
-H4nY Kernel Diagnostics v1.1 is available for testers.
+H4nY Kernel Diagnostics v1.2 is available for testers.
 
 - [Diagnostic script](tools/h4ny-kernel-diagnostics.sh)
 - [Documentation and usage](docs/DIAGNOSTICS.md)
@@ -94,7 +94,7 @@ The tool collects read-only diagnostic information and generates local, timestam
 
 ## 4. Repository Contents
 
-* `tools/h4ny-kernel-diagnostics.sh` - read-only diagnostic utility v1.1
+* `tools/h4ny-kernel-diagnostics.sh` - read-only diagnostic utility v1.2
 * `docs/DIAGNOSTICS.md` - diagnostic tool documentation
 * `README.md` – project documentation, installation guide, and build instructions
 * `LICENSE` – GNU General Public License v2.0 (inherited from Linux kernel)
@@ -260,6 +260,15 @@ These revisions identify the sources used for v0.1-alpha. Subsequent documentati
 ---
 
 ## 9. Changelog
+
+### December 24, 2026 - Diagnostics v1.2
+
+- Fixed false-positive Kernel Oops detection.
+- Refined MMC I/O error detection.
+- Preserved detection of genuine kernel warnings.
+- Passed 15 automated detection tests.
+- Successfully validated on Xiaomi Redmi 7 (onclite).
+- No changes to the released kernel binary.
 
 ### December 21, 2026 - Build Script Maintenance
 

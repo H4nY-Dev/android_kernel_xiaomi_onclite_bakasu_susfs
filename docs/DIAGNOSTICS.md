@@ -1,4 +1,4 @@
-# H4nY Kernel Diagnostics v1.1
+# H4nY Kernel Diagnostics v1.2
 
 A privacy-conscious, read-only diagnostic tool for H4nY Kernel testing.
 
@@ -62,3 +62,23 @@ Reports are saved locally under:
 - USB connections may affect standby measurements.
 
 The script does not modify phone settings, kernel parameters or logs.
+
+## Changelog
+
+### v1.2 - December 24, 2026
+
+- Fixed false-positive Oops matches in debug messages.
+- Excluded known informational MMC timeout messages.
+- Preserved genuine error and warning detection.
+- Passed all 15 automated detection tests.
+- Validated with a complete read-only device diagnostic.
+
+The changes affect diagnostic classification only.
+The kernel and device configuration remain unchanged.
+Error counters remain indicators rather than confirmed incidents.
+
+### v1.1
+
+- Initial documented diagnostic utility.
+- Standard and authorized root diagnostic modes.
+- Privacy-conscious local reports.
