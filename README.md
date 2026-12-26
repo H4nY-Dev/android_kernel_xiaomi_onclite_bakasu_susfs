@@ -1,10 +1,35 @@
-# H4nY Kernel v0.1-alpha | Xiaomi Redmi 7 (onclite)
+# H4nY Kernel | Xiaomi Redmi 7 (onclite)
 
 ![Kernel](https://img.shields.io/badge/Linux-4.9.337-blue)
 ![Android](https://img.shields.io/badge/Android-17-green)
 ![BakaSU](https://img.shields.io/badge/BakaSU-v4.2.0--rc3-orange)
 ![SUSFS](https://img.shields.io/badge/SUSFS-v2.3.0-blue)
-![Status](https://img.shields.io/badge/Status-Alpha-yellow)
+![Status](https://img.shields.io/badge/Status-Development-yellow)
+
+## Current Release
+
+**H4nY Kernel v0.2-dev | Public Development Pre-release**
+
+Released: December 26, 2026.
+
+Kernel: `4.9.337-H4nY-v0.2-dev-ge9588aa25128`
+
+- Interactive CPU governor.
+- Deadline I/O scheduler.
+- Seven additional TCP congestion-control algorithms.
+- FQ and FQ-CoDel queue disciplines.
+- Original runtime defaults retained.
+- Initial functional testing completed.
+
+[Download v0.2-dev](https://github.com/H4nY-Dev/android_kernel_xiaomi_onclite_bakasu_susfs/releases/tag/v0.2-dev)
+
+[Previous release: v0.1-alpha](https://github.com/H4nY-Dev/android_kernel_xiaomi_onclite_bakasu_susfs/releases/tag/v0.1-alpha)
+
+[Full changelog](CHANGELOG.md)
+
+Long-term stability and battery efficiency remain under evaluation.
+
+---
 
 ## XDA Community & Support
 
@@ -25,7 +50,7 @@ For the original ROM, visit [hadad's LineageOS 24.0 development thread](https://
 
 ---
 
-## 1. Project Overview
+## 1. Project Overview — Original Alpha Reference
 * **Target Device:** Xiaomi Redmi 7 (`onclite` / Qualcomm Snapdragon 632 – `sdm632`)
 * **Target OS:** LineageOS 24.0 (Android 17, unofficial build by *hadad*)
 * **Kernel Release:** Linux `4.9.337-H4nY-v0.1-alpha-gebd053b6f57e` (non-GKI `arm64` architecture)
@@ -36,7 +61,7 @@ For the original ROM, visit [hadad's LineageOS 24.0 development thread](https://
 
 ---
 
-## 2. Tested & Working Status
+## 2. Tested & Working Status — Alpha Reference
 
 Tested on Xiaomi Redmi 7 running LineageOS 24.0.
 
@@ -140,9 +165,11 @@ CONFIG_OVERLAY_FS=y
 
 ### Flashing the Kernel (Recovery)
 
+The commands below document the original v0.1-alpha installation workflow. For v0.2-dev, see the [current installation documentation](https://xdaforums.com/t/4813510/#post-90866511).
+
 **Tested recovery:** Lineage Recovery.
 
-TWRP and OrangeFox compatibility has not yet been verified.
+ADB sideload was also successfully tested with v0.1-alpha using OrangeFox Recovery. Direct ZIP installation in OrangeFox remains unverified. TWRP compatibility has not been verified.
 
 1. Download the flashable ZIP from [GitHub Releases](https://github.com/H4nY-Dev/android_kernel_xiaomi_onclite_bakasu_susfs/releases/tag/v0.1-alpha). Verify its SHA256 checksum before installation.
 2. Boot into Lineage Recovery and flash via `adb sideload`:
@@ -186,7 +213,7 @@ TWRP and OrangeFox compatibility has not yet been verified.
 
 ---
 
-## 8. Building from Source
+## 8. Building from Source — Alpha Reference
 
 The build script requires a prepared local workspace:
 
@@ -241,9 +268,9 @@ available. Full build reproducibility is not established.
 These repositories are intended to preserve the exact
 development history and source revisions.
 
-Public source availability is pending.
+Verified v0.2-dev source snapshots and build reference materials are available in the [Source Kit](https://github.com/H4nY-Dev/android_kernel_xiaomi_onclite_bakasu_susfs/releases/tag/v0.2-dev).
 
-### Release Source Revisions
+### Release Source Revisions — v0.1-alpha
 
 | Component | Commit |
 |---|---|
@@ -262,68 +289,57 @@ These revisions identify the sources used for v0.1-alpha. Subsequent documentati
 
 ## 9. Changelog
 
-### December 24, 2026 - Diagnostics v1.2
+The complete development history is maintained separately.
 
-- Fixed false-positive Kernel Oops detection.
-- Refined MMC I/O error detection.
-- Preserved detection of genuine kernel warnings.
-- Passed 15 automated detection tests.
-- Successfully validated on Xiaomi Redmi 7 (onclite).
-- No changes to the released kernel binary.
-
-### December 21, 2026 - Build Script Maintenance
-
-- Added support for the latest documentation-only kernel commit.
-- Preserved strict source revision validation.
-- Passed local build environment checks.
-- No changes to the released kernel binary.
-
-### December 20, 2026 - Documentation & Testing
-
-- Identified Manager compatibility issues after ROM reinstallation.
-- Verified matching Manager APK version and checksum.
-- Updated installation and troubleshooting documentation.
-- Introduced a read-only kernel diagnostics script.
-- Synchronized GitHub and XDA documentation.
-- No changes to the released kernel binary.
-
-### December 19, 2026 - Public Alpha Release
-
-- Published H4nY Kernel v0.1-alpha.
-- Verified release ZIP integrity and SHA256 checksum.
-- Established dedicated development repositories.
-
-### v0.1-alpha - December 18, 2026
-
-- Introduced H4nY Kernel version naming.
-- Removed the Git dirty suffix.
-- Compiled using Proton Clang 13.0.0 and LLD 13.0.0.
-- Preserved the original device DTB.
-- Successfully installed and booted.
-- Passed initial hardware and connectivity tests.
-- Updated build script and documentation.
-- No intentional functional kernel changes.
+- [Full Changelog](CHANGELOG.md)
+- [GitHub Releases](https://github.com/H4nY-Dev/android_kernel_xiaomi_onclite_bakasu_susfs/releases)
+- [XDA Changelog](https://xdaforums.com/t/4813510/#post-90866513)
 
 ---
 
-## 10. Release Checksum
+## 10. Release Checksums
 
-**File:** `H4nY-Kernel-v0.1-alpha-ONCLITE.zip`
+### v0.2-dev — Current Development Release
 
-**SHA256:**
+File: `H4nY-Kernel-v0.2-dev-ONCLITE.zip`
 
-```text
-419f100cdcff047e3a825418cc616c34f8a1f5b737c42f855291593dbf8df36e
-```
+SHA256:
+
+`a15fc146152cc9750a313f02b4b8b9714e341e6ec51f960af58fab18e3182d77`
+
+### v0.2-dev Source Kit
+
+File: `H4nY-Kernel-v0.2-dev-Source-Kit.tar.zst`
+
+SHA256:
+
+`ef01dd5f9b0ec037fcfef8bdd8f9d4620fa3db572af949d002010c4c6d0a81af`
+
+### v0.1-alpha — Previous Release
+
+File: `H4nY-Kernel-v0.1-alpha-ONCLITE.zip`
+
+SHA256:
+
+`419f100cdcff047e3a825418cc616c34f8a1f5b737c42f855291593dbf8df36e`
+
+[Release assets and SHA256 manifests](https://github.com/H4nY-Dev/android_kernel_xiaomi_onclite_bakasu_susfs/releases)
 
 ---
 
 ## 11. Project Status
 
-**ALPHA - WORKING / TESTING**
+**PUBLIC DEVELOPMENT TESTING**
+
+| Version | Status |
+|---|---|
+| v0.1-alpha | Previous public release |
+| v0.2-dev | Current public development pre-release |
+| v0.3-dev | Planned development |
 
 Independent and unofficial development project.
 
-Long-term stability testing is ongoing.
+Long-term stability, performance and battery efficiency
+remain under evaluation.
 
-Let's keep the Xiaomi Redmi 7 alive!
+**Let's keep the Xiaomi Redmi 7 alive!**

@@ -4,8 +4,8 @@
 
 **Development build - Initial functional testing completed**
 
-**Availability:** Internal testing only. Not publicly released.
-The current public release remains v0.1-alpha.
+**Availability:** Development pre-release for public testing.
+See GitHub Releases for downloads.
 
 Kernel: 4.9.337-H4nY-v0.2-dev-ge9588aa25128
 
@@ -70,7 +70,11 @@ Kernel: 4.9.337-H4nY-v0.2-dev-ge9588aa25128
 - Archived upstream and release installer materials.
 - Completed 25/25 archive SHA256 checks.
 - Completed a limited sensitive-content audit.
-- Public source availability remains pending.
+- Prepared the v0.2-dev Source Kit with build
+  reference materials and installer archives.
+- Verified Source Kit integrity and SHA256.
+- Standalone archive-based compilation remains unverified.
+- Source snapshots are included in the release Source Kit.
 
 ### Diagnostic Tools
 
