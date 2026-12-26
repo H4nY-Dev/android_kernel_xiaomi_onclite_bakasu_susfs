@@ -22,8 +22,9 @@ for the Xiaomi Redmi 7.
 H4nY Kernel v0.2-dev has successfully completed
 initial functional testing.
 
-The existing v0.1-alpha remains the public
-reference release.
+The existing v0.1-alpha remains the original
+public alpha reference. Version v0.2-dev is
+prepared for public development testing.
 
 ## Technical Specifications
 
@@ -165,6 +166,8 @@ TCP congestion-control functional testing.
 ### Planned v0.3-dev Features
 
 - OrangeFox Recovery 12.0 compatibility validation
+  (ADB sideload succeeded with v0.1-alpha;
+  direct ZIP installation remains untested)
 - Direct ZIP installation testing from internal storage and SD card
 - blu_schedutil
 - pwrutilx
@@ -213,6 +216,12 @@ unless explicitly stated otherwise in individual files.
 
 Exact committed source snapshots have been
 prepared and verified locally.
+
+The v0.2-dev Source Kit includes source snapshots,
+build reference materials, configuration, DTB,
+installer materials and SHA256 manifests.
+Standalone archive-based compilation has not
+been verified.
 
 The source snapshot audit verified 63,185 files.
 AnyKernel3 reference files matched upstream

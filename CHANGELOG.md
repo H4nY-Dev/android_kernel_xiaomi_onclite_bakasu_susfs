@@ -70,6 +70,10 @@ Kernel: 4.9.337-H4nY-v0.2-dev-ge9588aa25128
 - Archived upstream and release installer materials.
 - Completed 25/25 archive SHA256 checks.
 - Completed a limited sensitive-content audit.
+- Prepared the v0.2-dev Source Kit with build
+  reference materials and installer archives.
+- Verified Source Kit integrity and SHA256.
+- Standalone archive-based compilation remains unverified.
 - Public source availability remains pending.
 
 ### Diagnostic Tools

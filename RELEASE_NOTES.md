@@ -139,7 +139,13 @@ This development build is not a stable release.
 This release remains an unpublished development draft.
 
 Verified source snapshots and installer materials
-have been prepared locally. Public source availability
+have been prepared locally.
+
+The v0.2-dev Source Kit has been assembled and
+its archive integrity and SHA256 verified.
+Standalone archive-based compilation remains unverified.
+
+Public source availability
 and complete corresponding-source verification remain pending.
 
 Public distribution is pending resolution of

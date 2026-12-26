@@ -303,6 +303,11 @@ Git metadata and the expected workspace layout.
 Plain source archives alone are not sufficient
 to execute the original script unchanged.
 
+The v0.2-dev Source Kit contains the committed
+source snapshots, original build script, kernel
+configuration, DTB, installer materials, build
+metadata and SHA256 manifests.
+
 Complete corresponding sources, bundled-tool
 source provenance and public source availability
 remain unverified.
