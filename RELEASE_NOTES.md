@@ -92,6 +92,9 @@ the existing runtime defaults.
 - TCP algorithms: 9/9 functional tests passed
 - FQ and FQ-CoDel: activation tests passed
 - CPU and I/O configuration restoration: PASS
+- Source snapshot verification: 63,185/63,185
+- AnyKernel3 reference verification: 12/12 PASS
+- Archive SHA256 verification: 25/25 PASS
 
 ## Build Information
 
@@ -104,6 +107,10 @@ Build date: December 25, 2026.
 Compiler: Proton Clang 13.0.0.
 
 Linker: LLD 13.0.0.
+
+AnyKernel3 upstream reference:
+
+41f04bdb4ee30a44e429c2c1131d5e8bb32b15f1
 
 Package:
 
@@ -129,7 +136,11 @@ This development build is not a stable release.
 
 ## Distribution Status
 
-This release is currently a local release draft.
+This release remains an unpublished development draft.
+
+Verified source snapshots and installer materials
+have been prepared locally. Public source availability
+and complete corresponding-source verification remain pending.
 
 Public distribution is pending resolution of
 source availability and licensing requirements.
@@ -140,6 +151,8 @@ installing any development kernel.
 ## Next Development Milestones
 
 - Continued v0.2-dev validation
+- v0.3-dev OrangeFox Recovery 12.0 compatibility testing
+- Direct ZIP installation testing from internal storage and SD card
 - v0.3-dev governor experiments
 
 Planned governors for v0.3-dev:
@@ -149,7 +162,7 @@ Planned governors for v0.3-dev:
 
 ## Credits
 
-Special thanks to hadad, the BakaSU Team,
+Special thanks to hadad, Dhina17, the BakaSU Team,
 simonpunk, wxx9248, KernelSU contributors,
 kdrag0n and osm0sis.
 

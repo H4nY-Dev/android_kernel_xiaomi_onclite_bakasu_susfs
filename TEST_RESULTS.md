@@ -226,7 +226,28 @@ does not demonstrate that the issue is resolved.
 - Long-term stability remains unverified.
 - FBE and individual SUSFS validation remain pending.
 
-## 10. Conclusion
+## 10. Source and Packaging Validation
+
+A separate technical audit was completed on
+December 26, 2026.
+
+| Validation | Result |
+|---|---|
+| Source snapshot files | 63,185/63,185 PASS |
+| Archive filename entries | 67,781 |
+| Certificate finding | Verified upstream certificate |
+| Selected sensitive content patterns | 0 matches |
+| AnyKernel3 reference files | 12/12 PASS |
+| Archive SHA256 checks | 25/25 PASS |
+
+AnyKernel3 upstream reference: `41f04bd`.
+
+These results concern source and archive integrity.
+They are separate from device functionality tests
+and do not establish independent reproducibility,
+complete license compliance or OrangeFox compatibility.
+
+## 11. Conclusion
 
 H4nY Kernel v0.2-dev passed the initial targeted
 functional validation of the newly enabled features.

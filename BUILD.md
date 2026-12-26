@@ -17,7 +17,7 @@
 | Linker | LLD 13.0.0 |
 | Host GCC | 14.2.0 |
 | Host binutils | 2.44 |
-| Packaging | AnyKernel3 |
+| Packaging | AnyKernel3 (`41f04bd`) |
 
 ## 2. Source Revisions
 
@@ -99,8 +99,27 @@ Repository:
 
 https://github.com/osm0sis/AnyKernel3
 
-The exact upstream packaging-template revision
-has not yet been established.
+Verified upstream reference revision:
+
+41f04bdb4ee30a44e429c2c1131d5e8bb32b15f1
+
+Upstream commit date: October 27, 2026.
+
+All 12 selected reference files matched the
+corresponding upstream Git blobs.
+
+Bundled tool versions include:
+
+- BusyBox 1.36.1.
+- Magisk utilities v31.1 (31100) beta.
+
+The upstream snapshot and the actual release
+installer materials were archived separately.
+The installer-materials archive excludes the
+compiled kernel image.
+
+These checks establish reference-file identity,
+not complete bundled-tool source provenance.
 
 ## 3. Development Workspace
 
@@ -263,9 +282,30 @@ yet been established.
 The H4nY kernel and BakaSU development
 repositories remain private.
 
-The complete corresponding source package
-and packaging-tool provenance require
-additional verification.
+Exact committed snapshots of the kernel,
+BakaSU and SUSFS repositories were archived.
+
+| Source audit | Result |
+|---|---|
+| Source files verified | 63,185/63,185 |
+| Exact Git blob matches | 63,184 |
+| Verified CRLF conversion | 1 |
+| Archive entries reviewed by filename | 67,781 |
+| Selected sensitive content patterns | 0 matches |
+| AnyKernel3 reference files | 12/12 PASS |
+| Final archive SHA256 checks | 25/25 PASS |
+
+The single CRLF conversion was verified against
+the repository's line-ending attributes.
+
+The original development build script requires
+Git metadata and the expected workspace layout.
+Plain source archives alone are not sufficient
+to execute the original script unchanged.
+
+Complete corresponding sources, bundled-tool
+source provenance and public source availability
+remain unverified.
 
 ## 10. Licensing and Distribution
 

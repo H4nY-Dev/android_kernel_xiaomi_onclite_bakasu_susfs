@@ -40,7 +40,7 @@ reference release.
 | CPU scheduling | EAS / WALT / SchedTune |
 | Compiler | Proton Clang 13.0.0 |
 | Linker | LLD 13.0.0 |
-| Packaging | AnyKernel3 |
+| Packaging | AnyKernel3 (`41f04bd`) |
 
 ### Current Development Build
 
@@ -164,6 +164,8 @@ TCP congestion-control functional testing.
 
 ### Planned v0.3-dev Features
 
+- OrangeFox Recovery 12.0 compatibility validation
+- Direct ZIP installation testing from internal storage and SD card
 - blu_schedutil
 - pwrutilx
 - EAS/WALT compatibility review
@@ -196,6 +198,7 @@ Development builds are not stable releases.
 ## Credits & Special Thanks
 
 - [hadad](https://codeberg.org/hadad/android_kernel_xiaomi_onclite)
+- [Dhina17](https://github.com/Dhina17)
 - [BakaSU Team](https://github.com/Baka-SU/BakaSU)
 - [SUSFS contributors](https://github.com/wxx9248/susfs4ksu)
   - simonpunk and wxx9248
@@ -208,9 +211,17 @@ Development builds are not stable releases.
 The Linux kernel is licensed under GPL-2.0-only,
 unless explicitly stated otherwise in individual files.
 
-Compatibility of incorporated third-party code
-and availability of complete corresponding
-sources remain under review.
+Exact committed source snapshots have been
+prepared and verified locally.
+
+The source snapshot audit verified 63,185 files.
+AnyKernel3 reference files matched upstream
+revision `41f04bd` in all 12 comparisons.
+
+The kernel and BakaSU development repositories
+remain private. Public source availability,
+complete corresponding sources and third-party
+license compatibility remain under review.
 
 ## XDA Community & Support
 
