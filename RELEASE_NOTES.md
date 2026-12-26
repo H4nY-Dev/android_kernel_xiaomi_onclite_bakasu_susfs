@@ -136,7 +136,7 @@ This development build is not a stable release.
 
 ## Distribution Status
 
-This release remains an unpublished development draft.
+This is a development pre-release intended for public testing.
 
 Verified source snapshots and installer materials
 have been prepared locally.
@@ -145,11 +145,9 @@ The v0.2-dev Source Kit has been assembled and
 its archive integrity and SHA256 verified.
 Standalone archive-based compilation remains unverified.
 
-Public source availability
-and complete corresponding-source verification remain pending.
-
-Public distribution is pending resolution of
-source availability and licensing requirements.
+Verified source snapshots and build reference materials
+are included in the release Source Kit.
+Complete corresponding-source verification remains pending.
 
 Keep a verified boot partition backup before
 installing any development kernel.

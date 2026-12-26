@@ -326,8 +326,7 @@ Outstanding items include:
 - AnyKernel3 bundled-tool redistribution requirements.
 - Complete corresponding source availability.
 
-Public distribution of v0.2-dev remains pending
-resolution of these requirements.
+See GitHub Releases for current v0.2-dev availability.
 
 ## 11. Build Status
 

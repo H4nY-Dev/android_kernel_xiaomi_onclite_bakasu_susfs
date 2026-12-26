@@ -181,9 +181,9 @@ These features are not included in v0.2-dev.
 
 [H4nY Kernel v0.1-alpha](https://github.com/H4nY-Dev/android_kernel_xiaomi_onclite_bakasu_susfs/releases/tag/v0.1-alpha)
 
-The v0.2-dev release is being prepared.
-Public distribution is pending resolution of
-source availability and licensing requirements.
+[H4nY Kernel v0.2-dev](https://github.com/H4nY-Dev/android_kernel_xiaomi_onclite_bakasu_susfs/releases/tag/v0.2-dev)
+
+Development pre-release for public testing.
 
 Always verify device compatibility and SHA256
 checksums before installation.
@@ -228,9 +228,9 @@ AnyKernel3 reference files matched upstream
 revision `41f04bd` in all 12 comparisons.
 
 The kernel and BakaSU development repositories
-remain private. Public source availability,
-complete corresponding sources and third-party
-license compatibility remain under review.
+remain private. Verified source snapshots are included
+in the release Source Kit. Complete corresponding-source
+verification and license compatibility remain under review.
 
 ## XDA Community & Support
 
