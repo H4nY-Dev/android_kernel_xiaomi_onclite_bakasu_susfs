@@ -61,6 +61,17 @@ Kernel: 4.9.337-H4nY-v0.2-dev-ge9588aa25128
 - Successfully compiled and packaged v0.2-dev.
 - Verified ZIP, SHA256, kernel image and DTB.
 
+### Source and Packaging Audit
+
+- Prepared exact committed source snapshots.
+- Verified 63,185 source files.
+- Identified AnyKernel3 upstream reference `41f04bd`.
+- Verified all 12 AnyKernel3 reference files.
+- Archived upstream and release installer materials.
+- Completed 25/25 archive SHA256 checks.
+- Completed a limited sensitive-content audit.
+- Public source availability remains pending.
+
 ### Diagnostic Tools
 
 #### H4nY TCP Tester v1.0
@@ -142,6 +153,8 @@ Kernel: 4.9.337-H4nY-v0.2-dev-ge9588aa25128
 
 ## Planned: v0.3-dev
 
+- OrangeFox Recovery 12.0 compatibility validation.
+- Direct ZIP installation testing from internal storage and SD card.
 - blu_schedutil governor.
 - pwrutilx governor.
 - EAS/WALT compatibility evaluation.
