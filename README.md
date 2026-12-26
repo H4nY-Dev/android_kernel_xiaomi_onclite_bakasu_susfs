@@ -84,6 +84,7 @@ The tool collects read-only diagnostic information and generates local, timestam
 
 ## 3. Credits & Special Thanks
 * **Special Thanks to [hadad](https://codeberg.org/hadad/android_kernel_xiaomi_onclite):** Huge thanks for maintaining and providing the Xiaomi Redmi 7 (`onclite`) LineageOS 24.0 device/kernel sources and builds. Without his outstanding work and open-source kernel tree, this project would not have been possible.
+* **Special Thanks to [Dhina17](https://github.com/Dhina17):** Huge thanks for his contributions to the Xiaomi Redmi 7 (`onclite`), official LineageOS 17.1–21 support, kernel development, and device sources.
 * **BakaSU Team ([Baka-SU/BakaSU](https://github.com/Baka-SU/BakaSU)):** Special thanks for developing and maintaining the BakaSU root solution, its native SUSFS inline hook integration, and the BakaSU Manager.
 * **simonpunk & wxx9248 ([wxx9248/susfs4ksu](https://github.com/wxx9248/susfs4ksu)):** Special thanks for creating SUSFS, providing the SUSFS patches and hooks, and backporting v2.3.0 to Linux kernel 4.9.
 * **tiann & KernelSU Contributors ([tiann/KernelSU](https://github.com/tiann/KernelSU)):** For the foundational KernelSU architecture.
