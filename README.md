@@ -1,10 +1,216 @@
-# H4nY Kernel v0.1-alpha | Xiaomi Redmi 7 (onclite)
+# H4nY Kernel | Xiaomi Redmi 7 (onclite)
 
 ![Kernel](https://img.shields.io/badge/Linux-4.9.337-blue)
 ![Android](https://img.shields.io/badge/Android-17-green)
-![BakaSU](https://img.shields.io/badge/BakaSU-v4.2.0--rc3-orange)
+![Version](https://img.shields.io/badge/Version-v0.2--dev-blue)
+![BakaSU Manager](https://img.shields.io/badge/BakaSU_Manager-v4.2.0--rc3-orange)
 ![SUSFS](https://img.shields.io/badge/SUSFS-v2.3.0-blue)
-![Status](https://img.shields.io/badge/Status-Alpha-yellow)
+![Status](https://img.shields.io/badge/Status-Development-yellow)
+
+An independent custom kernel development project
+for the Xiaomi Redmi 7.
+
+## Documentation
+
+- [Changelog](CHANGELOG.md)
+- [Release notes](RELEASE_NOTES.md)
+- [Test results](TEST_RESULTS.md)
+- [Build documentation](BUILD.md)
+
+## Project Status
+
+H4nY Kernel v0.2-dev has successfully completed
+initial functional testing.
+
+The existing v0.1-alpha remains the public
+reference release.
+
+## Technical Specifications
+
+| Component | Specification |
+|---|---|
+| Device | Xiaomi Redmi 7 (onclite) |
+| Platform | Qualcomm Snapdragon 632 |
+| Architecture | ARM64 / Non-GKI |
+| Linux kernel | 4.9.337 |
+| ROM | LineageOS 24.0 |
+| Android | 17 |
+| BakaSU Manager | v4.2.0-rc3 (35309) |
+| SUSFS integration | v2.3.0 source baseline |
+| CPU scheduling | EAS / WALT / SchedTune |
+| Compiler | Proton Clang 13.0.0 |
+| Linker | LLD 13.0.0 |
+| Packaging | AnyKernel3 |
+
+### Current Development Build
+
+4.9.337-H4nY-v0.2-dev-ge9588aa25128
+
+## CPU Governors
+
+| Governor | Availability |
+|---|---|
+| Schedutil | Available / runtime default |
+| Interactive | New |
+| Performance | Available |
+| Powersave | Available |
+| Ondemand | Available |
+| Conservative | Available |
+| Userspace | Available |
+
+## I/O Schedulers
+
+- CFQ (default)
+- Deadline (new)
+- NOOP
+
+## TCP Congestion Control
+
+- Reno
+- CUBIC (default)
+- BBR (new)
+- Westwood (new)
+- HTCP (new)
+- Vegas (new)
+- Veno (new)
+- YeAH (new)
+- Illinois (new)
+
+All nine algorithms passed local functional
+TCP transfer tests.
+
+## Network Queue Disciplines
+
+- FQ (new)
+- FQ-CoDel (new)
+
+Both passed isolated activation and cleanup tests.
+Traffic performance has not yet been benchmarked.
+
+The global default remains pfifo_fast.
+
+## Functional Testing
+
+| Component | Result |
+|---|---|
+| Kernel compilation | PASS |
+| Android startup | PASS |
+| SELinux Enforcing | PASS |
+| Root access | PASS |
+| BakaSU Manager recognition | PASS |
+| LTE mobile data | PASS |
+| Wi-Fi | PASS |
+| Wi-Fi hotspot | PASS |
+| Bluetooth | PASS |
+| Incoming and outgoing calls | PASS |
+| Camera and video recording | PASS |
+| Speaker and microphone | PASS |
+| Fingerprint sensor | PASS |
+| Internal storage | PASS |
+| SD card | PASS |
+| System responsiveness | PASS |
+
+Additional verification included CPU governor
+switching, sequential storage tests and TCP
+loopback transfers.
+
+Original runtime defaults were restored
+after testing.
+
+These results do not establish long-term stability,
+improved battery life or real-world network gains.
+
+## Diagnostic Tools
+
+### H4nY Kernel Diagnostics v1.2
+
+Read-only diagnostic reports covering kernel,
+memory, storage, CPU, thermal and power statistics.
+
+- [Diagnostic script](tools/h4ny-kernel-diagnostics.sh)
+- [Diagnostic documentation](docs/DIAGNOSTICS.md)
+
+### H4nY TCP Tester v1.0
+
+A native ARM64 utility developed for local
+TCP congestion-control functional testing.
+
+- Static executable
+- Per-socket algorithm selection
+- Transfer integrity verification
+- Local throughput measurement
+- No external network required
+
+## Known Limitations
+
+- Long-term stability and battery efficiency
+  require further validation.
+- Individual SUSFS features and FBE scenarios
+  require additional verification.
+- Loopback TCP results do not represent
+  LTE or internet performance.
+- A boot-time ARM64 CPU feature variation warning
+  was observed during v0.2-dev testing.
+- Complete public build reproducibility has
+  not yet been established.
+
+## Development Roadmap
+
+| Version | Status |
+|---|---|
+| v0.1-alpha | Public reference release |
+| v0.2-dev | Initial functional tests completed |
+| v0.3-dev | Planned |
+
+### Planned v0.3-dev Features
+
+- blu_schedutil
+- pwrutilx
+- EAS/WALT compatibility review
+- CPU frequency management experiments
+- Controlled performance and efficiency testing
+
+These features are not included in v0.2-dev.
+
+## Downloads
+
+[H4nY Kernel v0.1-alpha](https://github.com/H4nY-Dev/android_kernel_xiaomi_onclite_bakasu_susfs/releases/tag/v0.1-alpha)
+
+The v0.2-dev release is being prepared.
+Public distribution is pending resolution of
+source availability and licensing requirements.
+
+Always verify device compatibility and SHA256
+checksums before installation.
+
+## Disclaimer
+
+This is an unofficial development project.
+
+Flashing a custom kernel may cause boot failures
+or data loss. Keep verified boot partition backups
+and a working recovery environment.
+
+Development builds are not stable releases.
+
+## Credits & Special Thanks
+
+- [hadad](https://codeberg.org/hadad/android_kernel_xiaomi_onclite)
+- [BakaSU Team](https://github.com/Baka-SU/BakaSU)
+- [SUSFS contributors](https://github.com/wxx9248/susfs4ksu)
+  - simonpunk and wxx9248
+- [KernelSU contributors](https://github.com/tiann/KernelSU)
+- [kdrag0n](https://github.com/kdrag0n/proton-clang)
+- [osm0sis](https://github.com/osm0sis/AnyKernel3)
+
+## License and Source Availability
+
+The Linux kernel is licensed under GPL-2.0-only,
+unless explicitly stated otherwise in individual files.
+
+Compatibility of incorporated third-party code
+and availability of complete corresponding
+sources remain under review.
 
 ## XDA Community & Support
 
@@ -19,310 +225,6 @@ For the original ROM, visit [hadad's LineageOS 24.0 development thread](https://
 
 ---
 
-## ⚠️ Disclaimer
-* Flashing a custom kernel carries inherent risks. **I am not responsible for bricked devices, dead SD cards, bootloops, or data loss.**
-* Always make a full backup of your stock **`boot`** (and `dtbo`) partition in recovery before flashing.
-
----
-
-## 1. Project Overview
-* **Target Device:** Xiaomi Redmi 7 (`onclite` / Qualcomm Snapdragon 632 – `sdm632`)
-* **Target OS:** LineageOS 24.0 (Android 17, unofficial build by *hadad*)
-* **Kernel Release:** Linux `4.9.337-H4nY-v0.1-alpha-gebd053b6f57e` (non-GKI `arm64` architecture)
-* **Integrated Features:**
-  * **BakaSU (`v4.2.0-rc3`, build `35309`)** – kernel-level root access manager
-  * **SUSFS (`v2.3.0`)** – advanced kernel framework for hiding root, mounts, kallsyms, and SELinux AVC logs (*SUSFS Inline Hook* mode)
-* **Build Environment:** MX Linux (`x86_64`)
-
----
-
-## 2. Tested & Working Status
-
-Tested on Xiaomi Redmi 7 running LineageOS 24.0.
-
-Observed Android build display ID: `CP2A.260605.016 release-keys`.
-This is not an exact ROM package identifier.
-
-| Component | Status |
-|---|---|
-| Kernel compilation | PASS |
-| Lineage Recovery installation | PASS |
-| Android startup | PASS |
-| SELinux Enforcing | PASS |
-| Initial BakaSU Manager recognition | PASS |
-| Wi-Fi and internet | PASS |
-| Mobile network and data | PASS |
-| Bluetooth | PASS |
-| Camera | PASS |
-| Audio and speaker | PASS |
-| Internal storage access | PASS |
-| System responsiveness | PASS |
-
-### Ongoing Testing
-
-- Long-term stability
-- Battery consumption
-- Deep sleep
-- Sensors
-- Individual SUSFS features
-- FBE verification
-- Root access verification after ROM reinstallation
-- Reboot and shutdown reliability
-
----
-
-### Diagnostic Tools
-
-H4nY Kernel Diagnostics v1.2 is available for testers.
-
-- [Diagnostic script](tools/h4ny-kernel-diagnostics.sh)
-- [Documentation and usage](docs/DIAGNOSTICS.md)
-
-The tool collects read-only diagnostic information and generates local, timestamped reports.
-
----
-
-## 3. Credits & Special Thanks
-* **Special Thanks to [hadad](https://codeberg.org/hadad/android_kernel_xiaomi_onclite):** Huge thanks for maintaining and providing the Xiaomi Redmi 7 (`onclite`) LineageOS 24.0 device/kernel sources and builds. Without his outstanding work and open-source kernel tree, this project would not have been possible.
-* **BakaSU Team ([Baka-SU/BakaSU](https://github.com/Baka-SU/BakaSU)):** Special thanks for developing and maintaining the BakaSU root solution, its native SUSFS inline hook integration, and the BakaSU Manager.
-* **simonpunk & wxx9248 ([wxx9248/susfs4ksu](https://github.com/wxx9248/susfs4ksu)):** Special thanks for creating SUSFS, providing the SUSFS patches and hooks, and backporting v2.3.0 to Linux kernel 4.9.
-* **tiann & KernelSU Contributors ([tiann/KernelSU](https://github.com/tiann/KernelSU)):** For the foundational KernelSU architecture.
-* **kdrag0n ([kdrag0n/proton-clang](https://github.com/kdrag0n/proton-clang)):** For the Proton Clang toolchain.
-* **osm0sis ([osm0sis/AnyKernel3](https://github.com/osm0sis/AnyKernel3)):** For the AnyKernel3 flashable zip template.
-
----
-
-## 4. Repository Contents
-
-* `tools/h4ny-kernel-diagnostics.sh` - read-only diagnostic utility v1.2
-* `docs/DIAGNOSTICS.md` - diagnostic tool documentation
-* `README.md` – project documentation, installation guide, and build instructions
-* `LICENSE` – GNU General Public License v2.0 (inherited from Linux kernel)
-* `0001-onclite-susfs-v2.3.0-and-bakasu-compat.patch` – complete kernel patch integrating SUSFS v2.3.0 and fixing compatibility with `statx`, SELinux, BPF, and Clang
-* `0002-bakasu-selinux-hide-cast.patch` – type-cast fix for BakaSU (`selinux_hide_auto.c`)
-* `onclite_bakasu_susfs.config` – final kernel `.config` derived from the stock ROM kernel configuration
-* `orig_dtb_blob.bin` – original DTB blob extracted from the stock `boot.img` for `onclite`
-* `build.sh` – local build script with pinned source revision checks and non-destructive output handling
-* **Releases:** Pre-built flashable ZIP `H4nY-Kernel-v0.1-alpha-ONCLITE.zip`
-
----
-
-## 5. Technical Modifications & Fixes
-* **Modern `statx` & SELinux Adaptation:** The base kernel includes backports of the `statx` syscall (`vfs_statx_fd`, `vfs_statx`) and updated SELinux structures (`struct selinux_state`). SUSFS hooks in `fs/stat.c` and `security/selinux/avc.c` were adapted accordingly.
-* **Clang & BakaSU Compatibility:** Added missing `__annotate_jump_table` and `barrier_nospec()` macros to `compiler-clang.h`, a `bpf_jit_blinding_enabled()` fallback to `filter.h`, and stub functions (`susfs_parse_sus_path_app_strings()` and `susfs_add_sus_avd_allowed_by_type()`) to `fs/susfs.c`.
-* **Hardware Configuration & FBE Encryption:** Used the extracted stock kernel configuration (including the built-in `prima` Wi-Fi driver) alongside `orig_dtb_blob.bin`. Packaged via **AnyKernel3** (`magiskboot`) to preserve original `os_patch_level` headers required for `/data` FBE decryption.
-
----
-
-## 6. Added Kernel Configuration (`.config`)
-The following options were enabled on top of the stock configuration:
-
-```kconfig
-CONFIG_KSU=y
-CONFIG_KSU_SUSFS=y
-CONFIG_KSU_SUSFS_SUS_PATH=y
-CONFIG_KSU_SUSFS_SUS_MOUNT=y
-CONFIG_KSU_SUSFS_SUS_KSTAT=y
-CONFIG_KSU_SUSFS_SPOOF_UNAME=y
-CONFIG_KSU_SUSFS_ENABLE_LOG=y
-CONFIG_KSU_SUSFS_HIDE_KSU_SUSFS_SYMBOLS=y
-CONFIG_KSU_SUSFS_SPOOF_CMDLINE_OR_BOOTCONFIG=y
-CONFIG_KSU_SUSFS_OPEN_REDIRECT=y
-CONFIG_KSU_SUSFS_SUS_MAP=y
-# CONFIG_KSU_SUSFS_PRIORITY_UID_FILTER is not set
-CONFIG_OVERLAY_FS=y
-```
-
----
-
-## 7. Installation & Recommended Setup
-
-### Flashing the Kernel (Recovery)
-
-**Tested recovery:** Lineage Recovery.
-
-TWRP and OrangeFox compatibility has not yet been verified.
-
-1. Download the flashable ZIP from [GitHub Releases](https://github.com/H4nY-Dev/android_kernel_xiaomi_onclite_bakasu_susfs/releases/tag/v0.1-alpha). Verify its SHA256 checksum before installation.
-2. Boot into Lineage Recovery and flash via `adb sideload`:
-   ```zsh
-   adb sideload H4nY-Kernel-v0.1-alpha-ONCLITE.zip
-   ```
-3. Reboot to system. *(Note: Verify compatibility with the updated ROM before reinstalling this kernel).*
-
-**Post-installation verification:**
-
-- Kernel release: `4.9.337-H4nY-v0.1-alpha-gebd053b6f57e`
-- Android boot completed: `1`
-- SELinux: `Enforcing`
-
-### BakaSU Manager & SUSFS Configuration
-
-> **Full Technical Guide:** For a complete setup without Zygisk or third-party modules (spoofing `cmdline` and bootloader properties), see [Root & Bootloader Hiding Guide](docs/ROOT_HIDING.md).
-1. Install **BakaSU Manager v4.2.0-rc3 (build 35309)**, matching the BakaSU revision integrated into H4nY Kernel v0.1-alpha.
-
-   * Architecture: `arm64-v8a`
-   * APK: `BakaSU_v4.2.0-rc3_35309-arm64-v8a-release.apk`
-   * SHA256: `bb3cf8cd3b9ffad000143c87f521074d675672ba0c803c444c50262e26c2fd69`
-   * [Official BakaSU Manager – Build 35309](https://github.com/Baka-SU/BakaSU/actions/runs/49481745458)
-   * Select the `Manager-release` artifact.
-
-   **Important:** Newer Manager builds may be incompatible and display a "Kernel update required" warning.
-
-   This warning was observed after ROM reinstallation, even though H4nY Kernel was still running. Check Manager compatibility before assuming a kernel failure.
-2. Open **SuSFS Configuration**:
-   * Keep the built-in **SUSFS manager** enabled (do not install third-party `susfs4ksu-module`).
-   * Under the **Standard** tab, enable: *Hide SUS mounts for non-su processes*, *Hide KSU & SUSFS symbols*, *Spoof AVC log*, and *Spoof /proc/cmdline*.
-3. In **App Profile**, keep *Umount modules by default* enabled.
-4. **External modules are optional.** No additional modules are required for basic BakaSU and SUSFS functionality.
-
-#### Optional Third-Party Modules
-
-- The recommended baseline is the native BakaSU + SUSFS configuration.
-- Install additional modules only when needed for specific functionality.
-- Third-party module compatibility is not guaranteed.
-- Google Play Integrity and hardware-backed attestation are not guaranteed to pass.
-
----
-
-## 8. Building from Source
-
-The build script requires a prepared local workspace:
-
-```text
-workspace/
-  github_release/
-  kernel/
-  bakasu/
-  proton-clang/
-  anykernel/
-```
-
-### Environment Check
-
-```bash
-bash build.sh --check
-```
-
-### Build
-
-```bash
-bash build.sh
-```
-
-The script verifies source revisions and required tools.
-It does not automatically download, update, reset,
-or patch source repositories.
-
-Preflight checks passed successfully.
-
-The build script accepts two approved kernel revisions:
-
-- `ebd053b6f57e` - original v0.1-alpha release source.
-- `e9588aa25128` - documentation-only update.
-
-All other kernel revisions are rejected.
-The BakaSU and Proton Clang revisions remain pinned.
-
-Environment checks passed on the updated revision.
-A complete build using the updated script is pending.
-
-The exact local source commits are not yet publicly
-available. Full build reproducibility is not established.
-
-### H4nY Development Repositories
-
-| Component | Repository | Visibility |
-|---|---|---|
-| H4nY Kernel | [Source repository](https://github.com/H4nY-Dev/android_kernel_xiaomi_onclite) | Private |
-| BakaSU | [Source repository](https://github.com/H4nY-Dev/BakaSU) | Private |
-
-These repositories are intended to preserve the exact
-development history and source revisions.
-
-Public source availability is pending.
-
-### Release Source Revisions
-
-| Component | Commit |
-|---|---|
-| Kernel upstream | `6b32016a25077005a7f5a5b963ef4361ea0af29f` |
-| H4nY Kernel | `ebd053b6f57ea7adf20d8350fade3df1a2a44aad` |
-| BakaSU upstream | `963810b7a14406599ced98b8d64107921b01a951` |
-| Local BakaSU | `ee8619b65397739d7b60036d3143731d5a32816c` |
-| SUSFS upstream | `71345ded5af28f55d76ebcdc7a9df9cea56111e1` |
-| Proton Clang | `9fb011b183fe7e69b04b873ef6533b4b077e3c5e` |
-
-The exact upstream AnyKernel3 revision is unknown.
-
-These revisions identify the sources used for v0.1-alpha. Subsequent documentation-only commits do not change the released kernel binary.
-
----
-
-## 9. Changelog
-
-### December 24, 2026 - Diagnostics v1.2
-
-- Fixed false-positive Kernel Oops detection.
-- Refined MMC I/O error detection.
-- Preserved detection of genuine kernel warnings.
-- Passed 15 automated detection tests.
-- Successfully validated on Xiaomi Redmi 7 (onclite).
-- No changes to the released kernel binary.
-
-### December 21, 2026 - Build Script Maintenance
-
-- Added support for the latest documentation-only kernel commit.
-- Preserved strict source revision validation.
-- Passed local build environment checks.
-- No changes to the released kernel binary.
-
-### December 20, 2026 - Documentation & Testing
-
-- Identified Manager compatibility issues after ROM reinstallation.
-- Verified matching Manager APK version and checksum.
-- Updated installation and troubleshooting documentation.
-- Introduced a read-only kernel diagnostics script.
-- Synchronized GitHub and XDA documentation.
-- No changes to the released kernel binary.
-
-### December 19, 2026 - Public Alpha Release
-
-- Published H4nY Kernel v0.1-alpha.
-- Verified release ZIP integrity and SHA256 checksum.
-- Established dedicated development repositories.
-
-### v0.1-alpha - December 18, 2026
-
-- Introduced H4nY Kernel version naming.
-- Removed the Git dirty suffix.
-- Compiled using Proton Clang 13.0.0 and LLD 13.0.0.
-- Preserved the original device DTB.
-- Successfully installed and booted.
-- Passed initial hardware and connectivity tests.
-- Updated build script and documentation.
-- No intentional functional kernel changes.
-
----
-
-## 10. Release Checksum
-
-**File:** `H4nY-Kernel-v0.1-alpha-ONCLITE.zip`
-
-**SHA256:**
-
-```text
-419f100cdcff047e3a825418cc616c34f8a1f5b737c42f855291593dbf8df36e
-```
-
----
-
-## 11. Project Status
-
-**ALPHA - WORKING / TESTING**
-
-Independent and unofficial development project.
-
-Long-term stability testing is ongoing.
+**Developed by H4nY-Dev**
 
 Let's keep the Xiaomi Redmi 7 alive!
